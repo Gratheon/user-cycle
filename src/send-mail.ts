@@ -29,6 +29,12 @@ const passwordResetEmailHtml = fs.readFileSync(path.join(__dirname, '..', 'email
 const passwordResetEmailTxt = fs.readFileSync(path.join(__dirname, '..', 'emails', 'password-reset.txt'), 'utf8')
 
 //@ts-ignore
+const hiveTransferEmailHtml = fs.readFileSync(path.join(__dirname, '..', 'emails', 'hive-transfer.html'), 'utf8')
+
+//@ts-ignore
+const hiveTransferEmailTxt = fs.readFileSync(path.join(__dirname, '..', 'emails', 'hive-transfer.txt'), 'utf8')
+
+//@ts-ignore
 const adminUserRegisteredEmailTxt = fs.readFileSync(path.join(__dirname, '..', 'emails', 'admin-user-registered.txt'), 'utf8')
 
 type WelcomeEmailContent = {
@@ -51,6 +57,17 @@ type PasswordResetEmailContent = {
     textOpenLink: string;
 };
 
+type HiveTransferEmailContent = {
+    subject: string;
+    intro: string;
+    buttonLabel: string;
+    newUserHint: string;
+    expiryHint: string;
+    ignoreHint: string;
+    acceptedSubject: string;
+    acceptedIntro: string;
+};
+
 const welcomeEmailTranslations = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'emails', 'welcome.json'), 'utf8')
 ) as Record<string, WelcomeEmailContent>;
@@ -59,8 +76,13 @@ const passwordResetEmailTranslations = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'emails', 'password-reset.json'), 'utf8')
 ) as Record<string, PasswordResetEmailContent>;
 
+const hiveTransferEmailTranslations = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'emails', 'hive-transfer.json'), 'utf8')
+) as Record<string, HiveTransferEmailContent>;
+
 const welcomeEmailLangs = Object.keys(welcomeEmailTranslations);
 const passwordResetEmailLangs = Object.keys(passwordResetEmailTranslations);
+const hiveTransferEmailLangs = Object.keys(hiveTransferEmailTranslations);
 
 function normalizeEmailLang(lang: string | null | undefined, supportedLangs: string[]): string {
     if (!lang) return 'en';
@@ -249,5 +271,51 @@ export async function sendPasswordResetMail({ email, resetUrl, lang }: { email: 
         subject: content.subject,
         textBody: renderPasswordResetEmailText(content, resetUrl),
         htmlBody: renderPasswordResetEmailHtml(content, emailLang, resetUrl),
+    });
+}
+
+// Every translation has {{hive}} right after the word "beehive", so a missing number leaves no gap.
+function formatHiveNumber(hiveNumber: number | null | undefined): string {
+    return hiveNumber ? ` (#${hiveNumber})` : '';
+}
+
+export async function sendHiveTransferInvitationMail({ email, sender, hiveNumber, transferUrl, lang }: {
+    email: string;
+    sender: string;
+    hiveNumber?: number | null;
+    transferUrl: string;
+    lang?: string | null;
+}) {
+    const emailLang = normalizeEmailLang(lang, hiveTransferEmailLangs);
+    const content = hiveTransferEmailTranslations[emailLang];
+    const variables = {
+        ...content,
+        lang: emailLang,
+        direction: ['ar', 'he'].includes(emailLang) ? 'rtl' : 'ltr',
+        intro: renderTemplate(content.intro, { sender, hive: formatHiveNumber(hiveNumber) }),
+        copyLinkHint: (passwordResetEmailTranslations[emailLang] || passwordResetEmailTranslations.en).copyLinkHint,
+        transferUrl,
+    };
+
+    return await sendEmailWithSES({
+        to: email,
+        subject: content.subject,
+        textBody: renderTemplate(hiveTransferEmailTxt, variables),
+        htmlBody: renderTemplate(hiveTransferEmailHtml, variables, escapeHtml),
+    });
+}
+
+export async function sendHiveTransferAcceptedMail({ email, recipient, hiveNumber, lang }: {
+    email: string;
+    recipient: string;
+    hiveNumber?: number | null;
+    lang?: string | null;
+}) {
+    const content = hiveTransferEmailTranslations[normalizeEmailLang(lang, hiveTransferEmailLangs)];
+
+    return await sendEmailWithSES({
+        to: email,
+        subject: content.acceptedSubject,
+        textBody: renderTemplate(content.acceptedIntro, { recipient, hive: formatHiveNumber(hiveNumber) }),
     });
 }

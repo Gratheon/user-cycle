@@ -16,6 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import {logger} from './logger'
 import {registerGoogle} from "./google-auth";
+import {registerInternalApi} from "./internal-api";
 import {rootHandler} from './handlers/rootHandler';
 import {registerFastifyTracing} from "@gratheon/log-lib";
 
@@ -147,6 +148,9 @@ async function startApolloServer(app, typeDefs, resolvers) {
 
         // GOOGLE REST API
         registerGoogle(app);
+
+        // CALLS FROM OTHER SERVICES
+        registerInternalApi(app);
 
         await app.listen({port: 4000, host: '0.0.0.0'});
         logger.info(`🧑‍🚀 user-cycle service is ready at http://localhost:4000${path}`);

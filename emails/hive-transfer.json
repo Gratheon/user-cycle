@@ -1,0 +1,232 @@
+{
+  "en": {
+    "subject": "You are offered a beehive in Gratheon",
+    "intro": "{{sender}} wants to transfer a beehive{{hive}} to you in Gratheon, together with its history: inspections, photos, treatments and queens.",
+    "buttonLabel": "View and accept",
+    "newUserHint": "No Gratheon account yet? Open the link and register, it is free.",
+    "expiryHint": "The link is valid for 14 days and works once. Do not forward it: whoever opens it can accept the beehive.",
+    "ignoreHint": "If you do not know the sender, ignore this email.",
+    "acceptedSubject": "Your beehive has been transferred",
+    "acceptedIntro": "{{recipient}}: the invitation was accepted and the beehive{{hive}} now belongs to the new owner. It is no longer available in your Gratheon account."
+  },
+  "ru": {
+    "subject": "Вам передают улей в Gratheon",
+    "intro": "{{sender}} хочет передать вам улей{{hive}} в Gratheon вместе с историей: осмотрами, фотографиями, обработками и матками.",
+    "buttonLabel": "Посмотреть и принять",
+    "newUserHint": "Ещё нет аккаунта Gratheon? Откройте ссылку и зарегистрируйтесь, это бесплатно.",
+    "expiryHint": "Ссылка действует 14 дней и срабатывает один раз. Не пересылайте её: улей сможет принять любой, кто её откроет.",
+    "ignoreHint": "Если вы не знаете отправителя, проигнорируйте это письмо.",
+    "acceptedSubject": "Ваш улей передан",
+    "acceptedIntro": "{{recipient}}: приглашение принято, улей{{hive}} теперь принадлежит новому владельцу. В вашем аккаунте Gratheon он больше не доступен."
+  },
+  "et": {
+    "subject": "Sulle pakutakse Gratheonis mesitaru",
+    "intro": "{{sender}} soovib sulle Gratheonis üle anda mesitaru{{hive}} koos ajalooga: ülevaatused, fotod, ravid ja emad.",
+    "buttonLabel": "Vaata ja võta vastu",
+    "newUserHint": "Sul pole veel Gratheoni kontot? Ava link ja registreeru, see on tasuta.",
+    "expiryHint": "Link kehtib 14 päeva ja töötab ühe korra. Ära saada seda edasi: taru saab vastu võtta igaüks, kes selle avab.",
+    "ignoreHint": "Kui sa saatjat ei tunne, eira seda kirja.",
+    "acceptedSubject": "Sinu mesitaru on üle antud",
+    "acceptedIntro": "{{recipient}}: kutse võeti vastu ja mesitaru{{hive}} kuulub nüüd uuele omanikule. Sinu Gratheoni kontol pole see enam saadaval."
+  },
+  "tr": {
+    "subject": "Gratheon'da size bir arı kovanı devrediliyor",
+    "intro": "{{sender}}, Gratheon'daki bir arı kovanını{{hive}} geçmişiyle birlikte size devretmek istiyor: kontroller, fotoğraflar, tedaviler ve ana arılar.",
+    "buttonLabel": "Görüntüle ve kabul et",
+    "newUserHint": "Henüz Gratheon hesabınız yok mu? Bağlantıyı açıp ücretsiz kaydolun.",
+    "expiryHint": "Bağlantı 14 gün geçerlidir ve bir kez kullanılabilir. Başkasına iletmeyin: açan herkes kovanı kabul edebilir.",
+    "ignoreHint": "Göndereni tanımıyorsanız bu e-postayı dikkate almayın.",
+    "acceptedSubject": "Arı kovanınız devredildi",
+    "acceptedIntro": "{{recipient}}: davet kabul edildi ve arı kovanı{{hive}} artık yeni sahibine ait. Kovan artık Gratheon hesabınızda bulunmuyor."
+  },
+  "pl": {
+    "subject": "Ktoś chce przekazać Ci ul w Gratheon",
+    "intro": "{{sender}} chce przekazać Ci w Gratheon ul{{hive}} wraz z historią: przeglądami, zdjęciami, zabiegami i matkami.",
+    "buttonLabel": "Zobacz i przyjmij",
+    "newUserHint": "Nie masz jeszcze konta Gratheon? Otwórz link i zarejestruj się, to nic nie kosztuje.",
+    "expiryHint": "Link jest ważny 14 dni i działa jeden raz. Nie przesyłaj go dalej: ul może przyjąć każdy, kto go otworzy.",
+    "ignoreHint": "Jeśli nie znasz nadawcy, zignoruj tę wiadomość.",
+    "acceptedSubject": "Twój ul został przekazany",
+    "acceptedIntro": "{{recipient}}: zaproszenie zostało przyjęte, a ul{{hive}} należy teraz do nowego właściciela. Nie jest już dostępny na Twoim koncie Gratheon."
+  },
+  "de": {
+    "subject": "Dir wird ein Bienenstock in Gratheon angeboten",
+    "intro": "{{sender}} möchte dir in Gratheon einen Bienenstock{{hive}} samt Verlauf übertragen: Durchsichten, Fotos, Behandlungen und Königinnen.",
+    "buttonLabel": "Ansehen und annehmen",
+    "newUserHint": "Noch kein Gratheon-Konto? Öffne den Link und registriere dich kostenlos.",
+    "expiryHint": "Der Link ist 14 Tage gültig und funktioniert einmal. Leite ihn nicht weiter: Wer ihn öffnet, kann den Bienenstock annehmen.",
+    "ignoreHint": "Wenn du den Absender nicht kennst, ignoriere diese E-Mail.",
+    "acceptedSubject": "Dein Bienenstock wurde übertragen",
+    "acceptedIntro": "{{recipient}}: Die Einladung wurde angenommen, der Bienenstock{{hive}} gehört jetzt dem neuen Besitzer. In deinem Gratheon-Konto ist er nicht mehr verfügbar."
+  },
+  "fr": {
+    "subject": "On vous propose une ruche dans Gratheon",
+    "intro": "{{sender}} souhaite vous transférer une ruche{{hive}} dans Gratheon avec son historique : inspections, photos, traitements et reines.",
+    "buttonLabel": "Voir et accepter",
+    "newUserHint": "Pas encore de compte Gratheon ? Ouvrez le lien et inscrivez-vous, c'est gratuit.",
+    "expiryHint": "Le lien est valable 14 jours et ne fonctionne qu'une fois. Ne le transférez pas : toute personne qui l'ouvre peut accepter la ruche.",
+    "ignoreHint": "Si vous ne connaissez pas l'expéditeur, ignorez cet e-mail.",
+    "acceptedSubject": "Votre ruche a été transférée",
+    "acceptedIntro": "{{recipient}} : l'invitation a été acceptée et la ruche{{hive}} appartient désormais à son nouveau propriétaire. Elle n'est plus disponible dans votre compte Gratheon."
+  },
+  "zh": {
+    "subject": "有人想在 Gratheon 中将蜂箱转让给您",
+    "intro": "{{sender}} 想在 Gratheon 中将一个蜂箱{{hive}}连同其历史记录转让给您：检查、照片、治疗和蜂王。",
+    "buttonLabel": "查看并接受",
+    "newUserHint": "还没有 Gratheon 账户？打开链接即可免费注册。",
+    "expiryHint": "链接有效期为 14 天，仅可使用一次。请勿转发：任何打开链接的人都可以接受该蜂箱。",
+    "ignoreHint": "如果您不认识发件人，请忽略此邮件。",
+    "acceptedSubject": "您的蜂箱已转让",
+    "acceptedIntro": "{{recipient}}：邀请已被接受，蜂箱{{hive}}现在属于新的所有者，在您的 Gratheon 账户中不再可用。"
+  },
+  "hi": {
+    "subject": "Gratheon में आपको एक मधुमक्खी का छत्ता दिया जा रहा है",
+    "intro": "{{sender}} Gratheon में एक छत्ता{{hive}} उसके इतिहास सहित आपको सौंपना चाहते हैं: निरीक्षण, तस्वीरें, उपचार और रानियाँ।",
+    "buttonLabel": "देखें और स्वीकार करें",
+    "newUserHint": "अभी तक Gratheon खाता नहीं है? लिंक खोलें और मुफ़्त में पंजीकरण करें।",
+    "expiryHint": "लिंक 14 दिनों तक मान्य है और एक बार काम करता है। इसे आगे न भेजें: इसे खोलने वाला कोई भी व्यक्ति छत्ता स्वीकार कर सकता है।",
+    "ignoreHint": "यदि आप भेजने वाले को नहीं जानते, तो इस ईमेल को अनदेखा करें।",
+    "acceptedSubject": "आपका छत्ता सौंप दिया गया है",
+    "acceptedIntro": "{{recipient}}: निमंत्रण स्वीकार कर लिया गया है और छत्ता{{hive}} अब नए मालिक का है। यह अब आपके Gratheon खाते में उपलब्ध नहीं है।"
+  },
+  "es": {
+    "subject": "Te ofrecen una colmena en Gratheon",
+    "intro": "{{sender}} quiere transferirte una colmena{{hive}} en Gratheon junto con su historial: inspecciones, fotos, tratamientos y reinas.",
+    "buttonLabel": "Ver y aceptar",
+    "newUserHint": "¿Aún no tienes cuenta en Gratheon? Abre el enlace y regístrate, es gratis.",
+    "expiryHint": "El enlace es válido durante 14 días y funciona una sola vez. No lo reenvíes: quien lo abra puede aceptar la colmena.",
+    "ignoreHint": "Si no conoces al remitente, ignora este correo.",
+    "acceptedSubject": "Tu colmena ha sido transferida",
+    "acceptedIntro": "{{recipient}}: la invitación fue aceptada y la colmena{{hive}} pertenece ahora a su nuevo propietario. Ya no está disponible en tu cuenta de Gratheon."
+  },
+  "ar": {
+    "subject": "عُرضت عليك خلية نحل في Gratheon",
+    "intro": "يريد {{sender}} نقل خلية نحل{{hive}} إليك في Gratheon مع سجلها: الفحوصات والصور والعلاجات والملكات.",
+    "buttonLabel": "عرض وقبول",
+    "newUserHint": "ليس لديك حساب Gratheon بعد؟ افتح الرابط وسجّل مجانًا.",
+    "expiryHint": "الرابط صالح لمدة 14 يومًا ويعمل مرة واحدة. لا تُعد توجيهه: يمكن لأي شخص يفتحه قبول الخلية.",
+    "ignoreHint": "إذا كنت لا تعرف المرسل، فتجاهل هذه الرسالة.",
+    "acceptedSubject": "تم نقل خلية النحل الخاصة بك",
+    "acceptedIntro": "{{recipient}}: تم قبول الدعوة وأصبحت الخلية{{hive}} ملكًا للمالك الجديد. لم تعد متاحة في حسابك على Gratheon."
+  },
+  "bn": {
+    "subject": "Gratheon-এ আপনাকে একটি মৌচাক দেওয়া হচ্ছে",
+    "intro": "{{sender}} Gratheon-এ একটি মৌচাক{{hive}} তার ইতিহাসসহ আপনাকে হস্তান্তর করতে চান: পরিদর্শন, ছবি, চিকিৎসা এবং রানি।",
+    "buttonLabel": "দেখুন ও গ্রহণ করুন",
+    "newUserHint": "এখনও Gratheon অ্যাকাউন্ট নেই? লিংকটি খুলে বিনামূল্যে নিবন্ধন করুন।",
+    "expiryHint": "লিংকটি 14 দিন বৈধ এবং একবার কাজ করে। এটি ফরোয়ার্ড করবেন না: যে কেউ এটি খুললে মৌচাকটি গ্রহণ করতে পারবেন।",
+    "ignoreHint": "প্রেরককে না চিনলে এই ইমেলটি উপেক্ষা করুন।",
+    "acceptedSubject": "আপনার মৌচাক হস্তান্তর করা হয়েছে",
+    "acceptedIntro": "{{recipient}}: আমন্ত্রণ গৃহীত হয়েছে এবং মৌচাক{{hive}} এখন নতুন মালিকের। এটি আর আপনার Gratheon অ্যাকাউন্টে নেই।"
+  },
+  "pt": {
+    "subject": "Oferecem-lhe uma colmeia no Gratheon",
+    "intro": "{{sender}} quer transferir-lhe uma colmeia{{hive}} no Gratheon com o seu histórico: inspeções, fotos, tratamentos e rainhas.",
+    "buttonLabel": "Ver e aceitar",
+    "newUserHint": "Ainda não tem conta Gratheon? Abra o link e registe-se, é grátis.",
+    "expiryHint": "O link é válido por 14 dias e funciona uma única vez. Não o reencaminhe: quem o abrir pode aceitar a colmeia.",
+    "ignoreHint": "Se não conhece o remetente, ignore este e-mail.",
+    "acceptedSubject": "A sua colmeia foi transferida",
+    "acceptedIntro": "{{recipient}}: o convite foi aceite e a colmeia{{hive}} pertence agora ao novo proprietário. Já não está disponível na sua conta Gratheon."
+  },
+  "ja": {
+    "subject": "Gratheonで巣箱の譲渡の申し出があります",
+    "intro": "{{sender}} さんが、Gratheonの巣箱{{hive}}を履歴(点検、写真、治療、女王蜂)とともにあなたに譲渡しようとしています。",
+    "buttonLabel": "確認して受け取る",
+    "newUserHint": "Gratheonのアカウントをお持ちでない場合は、リンクを開いて無料で登録できます。",
+    "expiryHint": "リンクは14日間有効で、使用できるのは1回だけです。転送しないでください。リンクを開いた人は誰でも巣箱を受け取れます。",
+    "ignoreHint": "送信者に心当たりがない場合は、このメールを無視してください。",
+    "acceptedSubject": "巣箱が譲渡されました",
+    "acceptedIntro": "{{recipient}}: 招待が承認され、巣箱{{hive}}は新しい所有者のものになりました。あなたのGratheonアカウントでは利用できなくなりました。"
+  },
+  "lv": {
+    "subject": "Jums tiek piedāvāts bišu strops Gratheon",
+    "intro": "{{sender}} vēlas jums Gratheon nodot bišu stropu{{hive}} kopā ar tā vēsturi: apskatēm, fotoattēliem, apstrādēm un bišu mātēm.",
+    "buttonLabel": "Skatīt un pieņemt",
+    "newUserHint": "Vēl nav Gratheon konta? Atveriet saiti un reģistrējieties bez maksas.",
+    "expiryHint": "Saite ir derīga 14 dienas un darbojas vienu reizi. Nepārsūtiet to: stropu var pieņemt ikviens, kas to atver.",
+    "ignoreHint": "Ja nepazīstat sūtītāju, ignorējiet šo e-pastu.",
+    "acceptedSubject": "Jūsu bišu strops ir nodots",
+    "acceptedIntro": "{{recipient}}: uzaicinājums ir pieņemts, un bišu strops{{hive}} tagad pieder jaunajam īpašniekam. Jūsu Gratheon kontā tas vairs nav pieejams."
+  },
+  "lt": {
+    "subject": "Jums siūlomas bičių avilys „Gratheon“",
+    "intro": "{{sender}} nori jums „Gratheon“ perduoti bičių avilį{{hive}} kartu su jo istorija: apžiūromis, nuotraukomis, gydymu ir motinėlėmis.",
+    "buttonLabel": "Peržiūrėti ir priimti",
+    "newUserHint": "Dar neturite „Gratheon“ paskyros? Atidarykite nuorodą ir užsiregistruokite nemokamai.",
+    "expiryHint": "Nuoroda galioja 14 dienų ir veikia vieną kartą. Nepersiųskite jos: avilį gali priimti bet kas, kas ją atidarys.",
+    "ignoreHint": "Jei nepažįstate siuntėjo, ignoruokite šį laišką.",
+    "acceptedSubject": "Jūsų avilys perduotas",
+    "acceptedIntro": "{{recipient}}: kvietimas priimtas, avilys{{hive}} dabar priklauso naujam savininkui. Jūsų „Gratheon“ paskyroje jo nebėra."
+  },
+  "hu": {
+    "subject": "Méhkaptárt ajánlottak fel neked a Gratheonban",
+    "intro": "{{sender}} át szeretne adni neked egy méhkaptárt{{hive}} a Gratheonban, az előzményeivel együtt: vizsgálatok, fotók, kezelések és anyák.",
+    "buttonLabel": "Megtekintés és elfogadás",
+    "newUserHint": "Még nincs Gratheon-fiókod? Nyisd meg a linket, és regisztrálj ingyen.",
+    "expiryHint": "A link 14 napig érvényes, és egyszer használható. Ne továbbítsd: bárki elfogadhatja a kaptárt, aki megnyitja.",
+    "ignoreHint": "Ha nem ismered a feladót, hagyd figyelmen kívül ezt az e-mailt.",
+    "acceptedSubject": "A méhkaptárad át lett adva",
+    "acceptedIntro": "{{recipient}}: a meghívást elfogadták, a kaptár{{hive}} mostantól az új tulajdonosé. A te Gratheon-fiókodban már nem érhető el."
+  },
+  "uk": {
+    "subject": "Вам передають вулик у Gratheon",
+    "intro": "{{sender}} хоче передати вам вулик{{hive}} у Gratheon разом з історією: оглядами, фотографіями, обробками та матками.",
+    "buttonLabel": "Переглянути й прийняти",
+    "newUserHint": "Ще не маєте акаунта Gratheon? Відкрийте посилання та зареєструйтеся, це безкоштовно.",
+    "expiryHint": "Посилання дійсне 14 днів і спрацьовує один раз. Не пересилайте його: вулик зможе прийняти будь-хто, хто його відкриє.",
+    "ignoreHint": "Якщо ви не знаєте відправника, проігноруйте цей лист.",
+    "acceptedSubject": "Ваш вулик передано",
+    "acceptedIntro": "{{recipient}}: запрошення прийнято, вулик{{hive}} тепер належить новому власнику. У вашому акаунті Gratheon він більше не доступний."
+  },
+  "it": {
+    "subject": "Ti viene offerta un'arnia su Gratheon",
+    "intro": "{{sender}} vuole trasferirti un'arnia{{hive}} su Gratheon insieme alla sua storia: ispezioni, foto, trattamenti e regine.",
+    "buttonLabel": "Visualizza e accetta",
+    "newUserHint": "Non hai ancora un account Gratheon? Apri il link e registrati, è gratis.",
+    "expiryHint": "Il link è valido per 14 giorni e funziona una sola volta. Non inoltrarlo: chiunque lo apra può accettare l'arnia.",
+    "ignoreHint": "Se non conosci il mittente, ignora questa email.",
+    "acceptedSubject": "La tua arnia è stata trasferita",
+    "acceptedIntro": "{{recipient}}: l'invito è stato accettato e l'arnia{{hive}} appartiene ora al nuovo proprietario. Non è più disponibile nel tuo account Gratheon."
+  },
+  "ro": {
+    "subject": "Ți se oferă un stup în Gratheon",
+    "intro": "{{sender}} dorește să îți transfere un stup{{hive}} în Gratheon împreună cu istoricul lui: inspecții, fotografii, tratamente și mătci.",
+    "buttonLabel": "Vezi și acceptă",
+    "newUserHint": "Nu ai încă un cont Gratheon? Deschide linkul și înregistrează-te gratuit.",
+    "expiryHint": "Linkul este valabil 14 zile și funcționează o singură dată. Nu îl redirecționa: oricine îl deschide poate accepta stupul.",
+    "ignoreHint": "Dacă nu cunoști expeditorul, ignoră acest e-mail.",
+    "acceptedSubject": "Stupul tău a fost transferat",
+    "acceptedIntro": "{{recipient}}: invitația a fost acceptată, iar stupul{{hive}} aparține acum noului proprietar. Nu mai este disponibil în contul tău Gratheon."
+  },
+  "he": {
+    "subject": "מציעים לך כוורת ב-Gratheon",
+    "intro": "{{sender}} מעוניין/ת להעביר אליך כוורת{{hive}} ב-Gratheon יחד עם ההיסטוריה שלה: בדיקות, תמונות, טיפולים ומלכות.",
+    "buttonLabel": "צפייה ואישור",
+    "newUserHint": "עדיין אין לך חשבון Gratheon? אפשר לפתוח את הקישור ולהירשם בחינם.",
+    "expiryHint": "הקישור תקף ל-14 ימים ופועל פעם אחת. אין להעביר אותו הלאה: כל מי שיפתח אותו יוכל לקבל את הכוורת.",
+    "ignoreHint": "אם השולח אינו מוכר לך, אפשר להתעלם מהודעה זו.",
+    "acceptedSubject": "הכוורת שלך הועברה",
+    "acceptedIntro": "{{recipient}}: ההזמנה אושרה והכוורת{{hive}} שייכת כעת לבעלים החדשים. היא אינה זמינה עוד בחשבון Gratheon שלך."
+  },
+  "ko": {
+    "subject": "Gratheon에서 벌통 양도 제안이 도착했습니다",
+    "intro": "{{sender}} 님이 Gratheon의 벌통{{hive}}을 점검, 사진, 치료, 여왕벌 기록과 함께 양도하려고 합니다.",
+    "buttonLabel": "확인하고 수락하기",
+    "newUserHint": "아직 Gratheon 계정이 없으신가요? 링크를 열고 무료로 가입하세요.",
+    "expiryHint": "링크는 14일 동안 유효하며 한 번만 사용할 수 있습니다. 전달하지 마세요. 링크를 여는 사람은 누구나 벌통을 수락할 수 있습니다.",
+    "ignoreHint": "보낸 사람을 모르신다면 이 이메일을 무시하세요.",
+    "acceptedSubject": "벌통이 양도되었습니다",
+    "acceptedIntro": "{{recipient}}: 초대가 수락되어 벌통{{hive}}은 이제 새 소유자의 것입니다. 회원님의 Gratheon 계정에서는 더 이상 이용할 수 없습니다."
+  },
+  "nl": {
+    "subject": "Je krijgt een bijenkast aangeboden in Gratheon",
+    "intro": "{{sender}} wil in Gratheon een bijenkast{{hive}} aan je overdragen, inclusief de geschiedenis: inspecties, foto's, behandelingen en koninginnen.",
+    "buttonLabel": "Bekijken en accepteren",
+    "newUserHint": "Nog geen Gratheon-account? Open de link en registreer je gratis.",
+    "expiryHint": "De link is 14 dagen geldig en werkt één keer. Stuur hem niet door: iedereen die hem opent, kan de bijenkast accepteren.",
+    "ignoreHint": "Ken je de afzender niet, negeer dan deze e-mail.",
+    "acceptedSubject": "Je bijenkast is overgedragen",
+    "acceptedIntro": "{{recipient}}: de uitnodiging is geaccepteerd en de bijenkast{{hive}} is nu van de nieuwe eigenaar. Hij is niet meer beschikbaar in je Gratheon-account."
+  }
+}

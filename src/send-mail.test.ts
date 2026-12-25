@@ -29,7 +29,12 @@ jest.mock('./logger', () => ({
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { sendPasswordResetMail, sendWelcomeMail } from './send-mail';
+import {
+    sendHiveTransferAcceptedMail,
+    sendHiveTransferInvitationMail,
+    sendPasswordResetMail,
+    sendWelcomeMail,
+} from './send-mail';
 
 const welcomeTranslations = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'emails', 'welcome.json'), 'utf8')
@@ -38,6 +43,10 @@ const welcomeTranslations = JSON.parse(
 const passwordResetTranslations = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'emails', 'password-reset.json'), 'utf8')
 ) as Record<string, { subject: string }>;
+
+const hiveTransferTranslations = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', 'emails', 'hive-transfer.json'), 'utf8')
+) as Record<string, Record<string, string>>;
 
 function latestSesInput() {
     const calls = SendEmailCommandMock.mock.calls;
@@ -185,5 +194,48 @@ describe('sendPasswordResetMail', () => {
             expect(input.Message.Body.Text.Data).not.toMatch(/{{\s*\w+\s*}}|undefined/);
             expect(input.Message.Body.Html.Data).not.toMatch(/{{\s*\w+\s*}}|undefined/);
         }
+    });
+});
+
+describe('hive transfer mails', () => {
+    beforeEach(() => {
+        sendMock.mockResolvedValue({ MessageId: 'message-id' });
+        SendEmailCommandMock.mockClear();
+    });
+
+    const transferUrl = 'https://app.gratheon.com/hive-transfer/abc';
+
+    it('has the same languages as the password reset mail', () => {
+        expect(Object.keys(hiveTransferTranslations).sort()).toEqual(Object.keys(passwordResetTranslations).sort());
+    });
+
+    it('renders both mails in every language', async () => {
+        for (const [lang, content] of Object.entries(hiveTransferTranslations)) {
+            await sendHiveTransferInvitationMail({ email: 'to@example.com', sender: 'Ann (a@b.ee)', hiveNumber: 5, transferUrl, lang });
+            const invitation = latestSesInput().Message;
+            expect(invitation.Subject.Data).toBe(content.subject);
+            for (const body of [invitation.Body.Text.Data, invitation.Body.Html.Data]) {
+                expect(body).toContain('Ann (a@b.ee)');
+                expect(body).toContain('(#5)');
+                expect(body).toContain(transferUrl);
+                expect(body).not.toMatch(/{{\s*\w+\s*}}|undefined/);
+            }
+
+            await sendHiveTransferAcceptedMail({ email: 'a@b.ee', recipient: 'to@example.com', hiveNumber: 5, lang });
+            const accepted = latestSesInput().Message;
+            expect(accepted.Subject.Data).toBe(content.acceptedSubject);
+            expect(accepted.Body.Text.Data).toContain('to@example.com');
+            expect(accepted.Body.Text.Data).toContain('(#5)');
+            expect(accepted.Body.Text.Data).not.toMatch(/{{\s*\w+\s*}}|undefined/);
+        }
+    });
+
+    it('omits a missing hive number and escapes the sender', async () => {
+        await sendHiveTransferInvitationMail({ email: 'to@example.com', sender: '<b>Ann</b>', hiveNumber: null, transferUrl, lang: 'xx' });
+
+        const { Html, Text } = latestSesInput().Message.Body;
+        expect(Text.Data).toContain('wants to transfer a beehive to you');
+        expect(Html.Data).toContain('&lt;b&gt;Ann&lt;/b&gt;');
+        expect(Html.Data).not.toContain('<b>Ann</b>');
     });
 });

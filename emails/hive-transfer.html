@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 16px; color: black; line-height: 1.6; padding: 20px; }
+        a, a:visited { color: #0248FF; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #fff; padding: 20px 25px; border-radius: 8px; border-left: solid 2px #FFD900; border-right: solid 2px #FFD900; border-bottom: 2px solid #2F8B0B; border-top: 2px solid #0248FF; }
+        .button { display: inline-block; background: #2F8B0B; color: #fff !important; padding: 10px 16px; border-radius: 4px; text-decoration: none; }
+        .hint { color: #555; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>{{ intro }}</p>
+        <p><a class="button" href="{{ transferUrl }}">{{ buttonLabel }}</a></p>
+        <p>{{ newUserHint }}</p>
+        <p class="hint">{{ expiryHint }}</p>
+        <p class="hint">{{ ignoreHint }}</p>
+        <p class="hint">{{ copyLinkHint }}<br><a href="{{ transferUrl }}">{{ transferUrl }}</a></p>
+    </div>
+</body>
+</html>

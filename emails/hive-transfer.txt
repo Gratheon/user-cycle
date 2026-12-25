@@ -1,0 +1,9 @@
+{{ intro }}
+
+{{ buttonLabel }}:
+{{ transferUrl }}
+
+{{ newUserHint }}
+{{ expiryHint }}
+
+{{ ignoreHint }}
