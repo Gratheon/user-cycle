@@ -66,6 +66,8 @@ type HiveTransferEmailContent = {
     ignoreHint: string;
     acceptedSubject: string;
     acceptedIntro: string;
+    /** Replaces the texts above when only the bees are transferred, without the hive */
+    colony: Record<'subject' | 'intro' | 'expiryHint' | 'acceptedSubject' | 'acceptedIntro', string>;
 };
 
 const welcomeEmailTranslations = JSON.parse(
@@ -279,15 +281,21 @@ function formatHiveNumber(hiveNumber: number | null | undefined): string {
     return hiveNumber ? ` (#${hiveNumber})` : '';
 }
 
-export async function sendHiveTransferInvitationMail({ email, sender, hiveNumber, transferUrl, lang }: {
+function getHiveTransferContent(lang: string, isColony?: boolean) {
+    const { colony, ...hive } = hiveTransferEmailTranslations[lang];
+    return isColony ? { ...hive, ...colony } : hive;
+}
+
+export async function sendHiveTransferInvitationMail({ email, sender, hiveNumber, isColony, transferUrl, lang }: {
     email: string;
     sender: string;
     hiveNumber?: number | null;
+    isColony?: boolean;
     transferUrl: string;
     lang?: string | null;
 }) {
     const emailLang = normalizeEmailLang(lang, hiveTransferEmailLangs);
-    const content = hiveTransferEmailTranslations[emailLang];
+    const content = getHiveTransferContent(emailLang, isColony);
     const variables = {
         ...content,
         lang: emailLang,
@@ -305,13 +313,14 @@ export async function sendHiveTransferInvitationMail({ email, sender, hiveNumber
     });
 }
 
-export async function sendHiveTransferAcceptedMail({ email, recipient, hiveNumber, lang }: {
+export async function sendHiveTransferAcceptedMail({ email, recipient, hiveNumber, isColony, lang }: {
     email: string;
     recipient: string;
     hiveNumber?: number | null;
+    isColony?: boolean;
     lang?: string | null;
 }) {
-    const content = hiveTransferEmailTranslations[normalizeEmailLang(lang, hiveTransferEmailLangs)];
+    const content = getHiveTransferContent(normalizeEmailLang(lang, hiveTransferEmailLangs), isColony);
 
     return await sendEmailWithSES({
         to: email,

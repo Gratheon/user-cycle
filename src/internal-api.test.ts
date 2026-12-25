@@ -78,6 +78,7 @@ describe('hive transfer calls', () => {
             email: 'new@example.com',
             sender: 'Ann Lee (owner@example.com)',
             hiveNumber: 5,
+            isColony: false,
             transferUrl: 'https://app.test/hive-transfer/secret-token',
             lang: 'et',
         });
@@ -110,8 +111,18 @@ describe('hive transfer calls', () => {
 
         expect(response.statusCode).toBe(200);
         expect(sendHiveTransferAcceptedMail).toHaveBeenCalledWith({
-            email: 'owner@example.com', recipient: 'new@example.com', hiveNumber: 5, lang: 'et',
+            email: 'owner@example.com', recipient: 'new@example.com', hiveNumber: 5, isColony: false, lang: 'et',
         });
+    });
+
+    it('tells a colony from a whole hive', async () => {
+        const colony = { payload: { ...payload, scope: 'COLONY' } };
+        await call(INVITATION, signToken(colony));
+        await call(ACCEPTED, signToken(colony, 'test-key', ACCEPTED));
+
+        for (const mail of [sendHiveTransferInvitationMail, sendHiveTransferAcceptedMail]) {
+            expect(mail).toHaveBeenCalledWith(expect.objectContaining({ isColony: true }));
+        }
     });
 
     it('rejects unsigned calls', async () => {

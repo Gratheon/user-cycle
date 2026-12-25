@@ -46,7 +46,7 @@ const passwordResetTranslations = JSON.parse(
 
 const hiveTransferTranslations = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'emails', 'hive-transfer.json'), 'utf8')
-) as Record<string, Record<string, string>>;
+) as Record<string, Record<string, string> & { colony: Record<string, string> }>;
 
 function latestSesInput() {
     const calls = SendEmailCommandMock.mock.calls;
@@ -209,11 +209,13 @@ describe('hive transfer mails', () => {
         expect(Object.keys(hiveTransferTranslations).sort()).toEqual(Object.keys(passwordResetTranslations).sort());
     });
 
-    it('renders both mails in every language', async () => {
-        for (const [lang, content] of Object.entries(hiveTransferTranslations)) {
-            await sendHiveTransferInvitationMail({ email: 'to@example.com', sender: 'Ann (a@b.ee)', hiveNumber: 5, transferUrl, lang });
+    it.each([false, true])('renders both mails in every language, colony only: %s', async (isColony) => {
+        for (const [lang, hiveContent] of Object.entries(hiveTransferTranslations)) {
+            const content = isColony ? hiveContent.colony : hiveContent;
+            await sendHiveTransferInvitationMail({ email: 'to@example.com', sender: 'Ann (a@b.ee)', hiveNumber: 5, isColony, transferUrl, lang });
             const invitation = latestSesInput().Message;
             expect(invitation.Subject.Data).toBe(content.subject);
+            expect(invitation.Body.Text.Data).toContain(content.expiryHint);
             for (const body of [invitation.Body.Text.Data, invitation.Body.Html.Data]) {
                 expect(body).toContain('Ann (a@b.ee)');
                 expect(body).toContain('(#5)');
@@ -221,7 +223,7 @@ describe('hive transfer mails', () => {
                 expect(body).not.toMatch(/{{\s*\w+\s*}}|undefined/);
             }
 
-            await sendHiveTransferAcceptedMail({ email: 'a@b.ee', recipient: 'to@example.com', hiveNumber: 5, lang });
+            await sendHiveTransferAcceptedMail({ email: 'a@b.ee', recipient: 'to@example.com', hiveNumber: 5, isColony, lang });
             const accepted = latestSesInput().Message;
             expect(accepted.Subject.Data).toBe(content.acceptedSubject);
             expect(accepted.Body.Text.Data).toContain('to@example.com');

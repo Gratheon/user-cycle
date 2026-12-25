@@ -9,6 +9,8 @@ type HiveTransferMail = {
     fromUserId: string;
     recipientEmail: string;
     hiveNumber?: number | null;
+    /** Absent in calls of older swarm-api versions, which transfer whole hives */
+    scope?: 'HIVE' | 'COLONY';
 };
 
 const SENDER_NAME_MAX_LENGTH = 60;
@@ -53,7 +55,7 @@ export function formatSender(user: { email: string; first_name?: string | null; 
     return `${name} (${user.email})`;
 }
 
-async function sendInvitation(sender, { recipientEmail, hiveNumber, token }: HiveTransferMail & { token: string }) {
+async function sendInvitation(sender, { recipientEmail, hiveNumber, scope, token }: HiveTransferMail & { token: string }) {
     if (sender.email.trim().toLowerCase() === recipientEmail.trim().toLowerCase()) {
         return 'OWN_EMAIL';
     }
@@ -64,16 +66,18 @@ async function sendInvitation(sender, { recipientEmail, hiveNumber, token }: Hiv
         email: recipientEmail,
         sender: formatSender(sender),
         hiveNumber,
+        isColony: scope === 'COLONY',
         transferUrl: `${config.hive_transfer_ui_url}/${encodeURIComponent(token)}`,
         lang: recipient?.lang || sender.lang,
     });
 }
 
-async function sendAccepted(sender, { recipientEmail, hiveNumber }: HiveTransferMail) {
+async function sendAccepted(sender, { recipientEmail, hiveNumber, scope }: HiveTransferMail) {
     await sendHiveTransferAcceptedMail({
         email: sender.email,
         recipient: recipientEmail,
         hiveNumber,
+        isColony: scope === 'COLONY',
         lang: sender.lang,
     });
 }
